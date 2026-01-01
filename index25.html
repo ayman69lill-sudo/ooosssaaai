@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>واجهة هجوم DDoS</title>
+  <style>
+    body {
+      background-color: #1a1a1a;
+      color: #ff0000;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      text-align: center;
+      border: 2px solid #ff0000;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 90%;
+      width: 400px;
+      position: relative;
+    }
+    .header .icon {
+      font-size: 50px;
+    }
+    h1 {
+      font-size: 40px;
+      margin: 10px 0;
+      color: #ff0000;
+      text-shadow: 2px 2px 5px black;
+    }
+    h3 {
+      font-size: 20px;
+      color: #ff0000;
+    }
+    input {
+      padding: 10px;
+      width: 100%;
+      margin: 10px 0;
+      border: 2px solid #ff0000;
+      border-radius: 5px;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+    }
+    button {
+      background-color: #ff0000;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px 5px;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      border-radius: 5px;
+      text-shadow: 1px 1px 2px black;
+      width: 100%;
+    }
+    button.contact-btn {
+      margin-top: 20px;
+      background-color: #ff3333;
+    }
+    button:hover {
+      background-color: #cc0000;
+    }
+    #attackCount {
+      font-size: 20px;
+      margin-top: 20px;
+      color: #ff0000;
+      text-shadow: 1px 1px 3px black;
+    }
+
+    /* شارة المطور داخل الحاوية (عرضية فقط) */
+    .dev-badge {
+      margin-top: 12px;
+      display: inline-block;
+      background: linear-gradient(90deg,#1b1b1b,#0f0f0f);
+      color: #ffd9d2;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,59,59,0.12);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      font-size: 13px;
+    }
+    .dev-badge strong { color:#ff6b6b; }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 30px;
+      }
+      h3 {
+        font-size: 18px;
+      }
+      button {
+        font-size: 16px;
+        padding: 8px 15px;
+      }
+      #attackCount {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="icon">😈</div>
+      <h1>DDoS Attack</h1>
+    </div>
+    <h3>أدخل عنوان URL أو IP:</h3>
+    <input type="text" placeholder="https://example.com" id="urlInput" />
+    <button onclick="fakeAttack('no-proxy')">Attack without Proxy - هجوم بدون بروكسي</button>
+    <button onclick="fakeAttack('with-proxy')">Attack with Proxy - هجوم مع بروكسي</button>
+    <p id="attackCount">إجمالي الهجمات: 0</p>
+    <button class="contact-btn" onclick="contactDeveloper()">تواصل مع المطور</button>
+
+    <!-- شارة المطور: لا تغيّر أي وظيفة، عرضية فقط -->
+    <div class="dev-badge" aria-hidden="true">
+      مطور الواجهة — <strong>القيادة العقرب</strong>
+    </div>
+  </div>
+
+  <script>
+    let attackCount = 0;
+    const admin = '{{ADMIN}}'; // المتغير الخاص بك
+
+    function fakeAttack(type) {
+      const url = document.getElementById("urlInput").value;
+      if (!url) {
+        alert("الرجاء إدخال العنوان URL أو IP!");
+        return;
+      }
+
+      let maxAttacks = 500;
+      let interval = setInterval(() => {
+        if (attackCount < maxAttacks) {
+          attackCount++;
+          document.getElementById("attackCount").innerText = "إجمالي الهجمات: " + attackCount;
+        } else {
+          clearInterval(interval);
+        }
+      }, 30);
+
+      let method = type === "with-proxy" ? "مع بروكسي" : "بدون بروكسي";
+      alert("بدأ الهجوم " + method + " على " + url + " .");
+    }
+
+    function contactDeveloper() {
+      window.location.href = "tg://user?id=" + admin;
+    }
+  </script>
+</body>
+</html>
